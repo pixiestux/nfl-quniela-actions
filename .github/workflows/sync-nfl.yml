@@ -6,10 +6,10 @@ on:
     - cron: '*/15 16-23,0-5 * * *'
   workflow_dispatch:
     inputs:
-      season:
-        description: 'Temporada NFL (ej. 2026)'
+      week:
+        description: 'Semana NFL (1-18, vacío = semana actual, o "all")'
         required: false
-        default: '2026'
+        default: ''
 
 jobs:
   sync:
@@ -28,8 +28,7 @@ jobs:
 
       - name: Run NFL sync script
         env:
-          API_SPORTS_KEY: ${{ secrets.API_SPORTS_KEY }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          NFL_SEASON: ${{ github.event.inputs.season || '2026' }}
+          NFL_WEEK: ${{ github.event.inputs.week || '' }}
           FORCE_SYNC: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
         run: node .github/scripts/sync-nfl.js

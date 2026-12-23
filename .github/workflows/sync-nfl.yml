@@ -2,8 +2,8 @@ name: Sync NFL Games
 
 on:
   schedule:
-    # Cada 15 minutos entre 16:00 y 05:59 UTC (10:00 AM - 11:59 PM CDMX, UTC-6)
-    - cron: '*/15 16-23,0-5 * * *'
+    # Cada 15 minutos desfasados (evita picos de :00/:15/:30/:45) entre 16:00 y 05:59 UTC (10:00 AM - 11:59 PM CDMX, UTC-6)
+    - cron: '7,22,37,52 16-23,0-5 * * *'
   workflow_dispatch:
     inputs:
       week:
